@@ -1,18 +1,35 @@
 import { Minus } from "lucide-react";
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import { useCart } from "./ShoppingInfoObserver";
 
 export default function Product({ name, description, price, img }) {
+  const { itemList, itemCount, incrementItem, decrementItem } = useCart();
+
   const [count, setCount] = useState(0);
+  const [total, setTotal] = useState(price * count);
+
+  // useEffect(() => {
+  //   console.log(itemCount());
+  // }, [count]);
 
   function onAdd() {
     if (count == 10) return;
-    setCount((count) => count + 1);
+    const currentCount = count + 1;
+    const currentTotal = currentCount * price;
+    setCount(currentCount);
+    setTotal(currentTotal);
+    incrementItem(name, currentTotal, currentCount);
   }
 
   function onSubtract() {
     if (count == 0) return;
-    setCount((count) => count - 1);
+    const currentCount = count - 1;
+    const currentTotal = count * price;
+    setCount(currentCount);
+    setTotal(currentTotal);
+    decrementItem(name, currentTotal, currentCount);
   }
 
   return (
@@ -30,7 +47,7 @@ export default function Product({ name, description, price, img }) {
           <div className="count flex gap-9 mt-3 items-center">
             {/* decrement*/}
             <div
-              onClick={() => onSubtract()}
+              onClick={() => onSubtract(name, total, count)}
               className="h-12 w-12 bg-gray-200 rounded-xl flex justify-center items-center"
             >
               <Minus></Minus>
@@ -40,7 +57,7 @@ export default function Product({ name, description, price, img }) {
 
             {/* increment */}
             <div
-              onClick={() => onAdd()}
+              onClick={() => onAdd(name, total, count)}
               className="h-12 w-12 bg-gray-200 rounded-xl flex justify-center items-center"
             >
               <Plus></Plus>
@@ -50,7 +67,7 @@ export default function Product({ name, description, price, img }) {
       </div>
       <div className="product-right flex flex-col items-center justify-around text-2xl">
         <p className="price">${price}</p>
-        <p className="total">${count ? price * count : price}</p>
+        <p className="total">${total}</p>
       </div>
     </div>
   );

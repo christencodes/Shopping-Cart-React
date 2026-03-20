@@ -3,8 +3,12 @@ import { Languages } from "lucide-react";
 import { Search } from "lucide-react";
 import { LucideSmile } from "lucide-react";
 import { User2 } from "lucide-react";
+import { useContext } from "react";
+import { useCart } from "./ShoppingInfoObserver";
 
 export default function Navbar() {
+  const { itemCount } = useCart();
+
   return (
     <div className="w-full px-20 py-4 flex justify-between items-center bg-white shadow-2xl/20">
       <div className="logo">
@@ -42,7 +46,12 @@ export default function Navbar() {
           />
           <p className="text-white tracking-widest font-bold">English</p>
         </div>
-        <div className="group cart-button px-6 py-4 flex gap-4 bg-black rounded-lg cursor-pointer ">
+        <div className="relative group cart-button px-6 py-4 flex gap-4 bg-black rounded-lg cursor-pointer ">
+          <div
+            className={`${itemCount() > 0 ? "opacity-100" : "opacity-0"} absolute h-10 w-10 -top-3 -right-3 bg-yellow-300 rounded-full flex justify-center items-center`}
+          >
+            <p className="text-black font-bold">{itemCount()}</p>
+          </div>
           <ShoppingCart
             className="group-hover:rotate-30 transition-all duration-300"
             color="white"
